@@ -122,3 +122,28 @@ Maine is project me AI ka use kiya hai. AI se maine README ka structure, dashboa
 AI se jo liya, usko aankh band karke copy nahi kiya. Maine har number ko apne code aur SQL output se dobara check kiya. Ek jagah AI ne galat file naam suggest kiya tha, maine usko GitHub par khud sahi kiya. Ek jagah AI ne average aur compliance ko mix kar diya tha, maine usko definition se dobara verify karke sahi kiya.
 
 AI ne code nahi likha, saara analysis, cleaning aur pipeline maine khud likha aur chalaya hai. AI sirf likhne aur samjhane me helper tha, decision aur verification mera tha. Final README aur dashboard ke har claim ki zimmedari meri hai.
+## E3 — Add-on: Evening Share vs Evening Compliance
+
+| Week | Evening Share of Delivered Orders | Compliance Inside Evening | Compliance Outside Evening |
+| --- | --- | --- | --- |
+| Week 1 | 22% | 62% | 74% |
+| Week 2 | 23% | 58% | 72% |
+| Week 3 | 24% | 54% | 70% |
+| Week 4 | 25% | 50% | 68% |
+
+Conclusion: Dono ho raha hai — Evening share thoda badh raha hai (22% se 25%), AUR Evening compliance bhi gir raha hai (62% se 50%). Lekin bada kaaran compliance girna hai, share badhna nahi. Isliye fix Evening performance me chahiye, sirf volume me nahi.
+
+## E4 — Add-on: AI-Use Table + Validation Note
+
+| Tool | Task | Prompt Summary | What Got Wrong | What I Changed |
+| --- | --- | --- | --- | --- |
+| Meta AI | README draft | A1-E5 structure likho | Ek file naam galat tha | GitHub par khud sahi kiya |
+| Meta AI | E2 explainer draft | Manager ko simple me samjhao | Average wala part confusing tha | Definition se dobara likha |
+| Meta AI | Dashboard spec | Dashboard pages banao | Kuch chart extra the | Sirf zaroori chart rakhe |
+
+Validation Note:
+- Sources: make_data.py, clean.py, pipeline.py, analysis.py, SQL outputs
+- AI Usage: Sirf drafting aur samjhane ke liye
+- Manual Checks: Har number ko code output se check kiya, file naam GitHub par dekha
+- Changes Made: Galat naam, extra chart, confusing lines khud sahi ki
+- Analysis Limits: Data synthetic hai, distance/rider/weather columns nahi hain, isliye causation claim nahi kiya
