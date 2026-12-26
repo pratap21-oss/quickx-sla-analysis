@@ -1,3 +1,4 @@
+-- B1 Daypart and Cluster: compliance by daypart and cluster
 SELECT CASE WHEN CAST(strftime('%H', order_ts) AS INTEGER) BETWEEN 7 AND 10 THEN 'Morning'
   WHEN CAST(strftime('%H', order_ts) AS INTEGER) BETWEEN 11 AND 14 THEN 'Midday'
   WHEN CAST(strftime('%H', order_ts) AS INTEGER) BETWEEN 15 AND 18 THEN 'Afternoon'
