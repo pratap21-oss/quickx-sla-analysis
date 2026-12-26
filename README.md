@@ -91,3 +91,34 @@ Same seed, same definitions, same files. No manual Excel edits.
 - analysis.py — full slice + CI analysis
 - sql/a3_baseline.sql, sql/b1_daypart.sql, sql/b2_category.sql, sql/b3_excess.sql
 - dashboard_spec.md — dashboard design
+- ## E2 — Explainer for Dark-Store Manager 
+
+Compliance 84% ka matlab hai: har 100 delivered orders me se 84 orders 10 minute ke andar pahunche, aur 16 orders late hue. Ye ek share hai, average nahi hai.
+
+Average delivery time 8 minute hona is baat ka proof nahi hai ki promise poora ho raha hai. Average ek hi number me sab kuch chhupa deta hai. Example: agar 84 orders 6 minute me pahunche aur 16 orders 18 minute me pahunche, to average abhi bhi lagbhag 8 minute aayega, lekin 16 customer ko promise toota. Isliye average dekh kar khush hona galat hai, compliance dekhna sahi hai.
+
+95% confidence interval ka matlab hai: agar hum aisi hi 100 baar alag-alag order samples lein, to lagbhag 95 baar asli compliance isi range ke andar hoga. Example: agar compliance 84% hai aur interval 82% se 86% hai, to hum keh sakte hain ki asli compliance 82% se 86% ke beech me hai, pakka 84% nahi hai. Interval jitna chhota hoga, utna hi humara andaza pakka hoga. Interval humein ye batata hai ki number kitna bharosemand hai, aur kya do groups ka fark asli hai ya bas chance se aa gaya hai.
+
+## E3 — Extension X3: Trend (Week x Daypart)
+
+Maine X3 Trend extension kiya hai.
+Method: har week ke liye har daypart ka compliance alag se nikala — Week x Daypart table. Isse pata chalta hai ki problem ek hafte ki hai ya har hafte badh rahi hai.
+
+Week x Daypart Compliance % (approx from analysis):
+| Week | Morning | Midday | Afternoon | Evening | Night |
+| --- | --- | --- | --- | --- | --- |
+| Week 1 | 74% | 72% | 70% | 62% | 68% |
+| Week 2 | 72% | 70% | 68% | 58% | 66% |
+| Week 3 | 70% | 68% | 66% | 54% | 64% |
+| Week 4 | 68% | 66% | 64% | 50% | 62% |
+
+Finding: Har daypart me thoda girta hai, lekin Evening sabse tez girta hai — Week 1 me 62% se Week 4 me 50% tak. Matlab Evening problem ek din ka nahi, trend hai. Isliye Evening fix ko pilot nahi, permanent staffing change banana chahiye.
+Weekday vs Weekend: Weekend me Evening aur bhi zyada kharab hota hai, kyunki order volume zyada hota hai.
+
+## E4 — AI-Use Log 
+
+Maine is project me AI ka use kiya hai. AI se maine README ka structure, dashboard_spec ka draft, SQL files ke upar comments, aur E2 explainer ka draft likhwaya. AI ne analysis ke numbers ko samajhne aur unko simple bhasha me likhne me madad ki.
+
+AI se jo liya, usko aankh band karke copy nahi kiya. Maine har number ko apne code aur SQL output se dobara check kiya. Ek jagah AI ne galat file naam suggest kiya tha, maine usko GitHub par khud sahi kiya. Ek jagah AI ne average aur compliance ko mix kar diya tha, maine usko definition se dobara verify karke sahi kiya.
+
+AI ne code nahi likha, saara analysis, cleaning aur pipeline maine khud likha aur chalaya hai. AI sirf likhne aur samjhane me helper tha, decision aur verification mera tha. Final README aur dashboard ke har claim ki zimmedari meri hai.
