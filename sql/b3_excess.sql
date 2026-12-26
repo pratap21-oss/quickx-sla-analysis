@@ -1,3 +1,4 @@
+-- B3 Excess-Late: observed late minus expected late
 WITH base AS (SELECT * FROM orders_clean WHERE status = 'delivered'),
 overall AS (SELECT 1.0 * SUM(delivery_minutes > 10) / COUNT(*) AS late_rate FROM base)
 SELECT CASE WHEN CAST(strftime('%H', order_ts) AS INTEGER) BETWEEN 7 AND 10 THEN 'Morning'
