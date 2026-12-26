@@ -1,0 +1,16 @@
+import pandas as pd
+raw = pd.read_csv("orders_raw.csv")
+stores = pd.read_csv("dark_stores.csv")
+n_raw = len(raw)
+dedup = raw.drop_duplicates()
+n_dup = n_raw - len(dedup)
+no_test = dedup[dedup["customer_id"] != "test_01"]
+n_test = len(dedup) - len(no_test)
+clean = no_test.drop(columns=["city"]).merge(stores, on="store_id", how="left", validate="many_to_one")
+clean.to_csv("orders_clean.csv", index=False)
+print(f"Raw rows: {n_raw}")
+print(f"Duplicates removed: {n_dup}")
+print(f"Test records removed: {n_test}")
+print(f"Rows after cleaning: {len(clean)}")
+print(f"Cancelled: {(clean['status'] == 'cancelled').sum()}")
+print(f"Delivered: {(clean['status'] == 'delivered').sum()}")
