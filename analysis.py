@@ -1,0 +1,27 @@
+import pandas as pd, math
+df = pd.read_csv("orders_clean.csv")
+d = df[df.status == "delivered"].copy()
+d["delivery_minutes"] = d["delivery_minutes"].astype(float)
+d["hour"] = pd.to_datetime(d.order_ts).dt.hour
+d["daypart"] = d.hour.apply(lambda h: "Morning" if 7 <= h <= 10 else "Midday" if 11 <= h <= 14 else "Afternoon" if 15 <= h <= 18 else "Evening" if 19 <= h <= 21 else "Night")
+d["week"] = (pd.to_datetime(d.order_ts).dt.date - pd.to_datetime("2026-11-02").date()).apply(lambda x: x.days // 7 + 1)
+print("overall", round(100 * (d.delivery_minutes <= 10).mean(), 2))
+print("by city"); print(d.groupby("city").apply(lambda x: round(100 * (x.delivery_minutes <= 10).mean(), 2)))
+print("by week"); print(d.groupby("week").apply(lambda x: round(100 * (x.delivery_minutes <= 10).mean(), 2)))
+print("by daypart"); print(d.groupby("daypart").apply(lambda x: round(100 * (x.delivery_minutes <= 10).mean(), 2)))
+print("by cluster"); print(d.groupby(["city", "cluster"]).apply(lambda x: round(100 * (x.delivery_minutes <= 10).mean(), 2)))
+print("by category"); print(d.groupby("category").apply(lambda x: round(100 * (x.delivery_minutes <= 10).mean(), 2)))
+print("by city x category"); print(d.groupby(["city", "category"]).apply(lambda x: round(100 * (x.delivery_minutes <= 10).mean(), 2)))
+late_rate = (d.delivery_minutes > 10).mean()
+for name, g in [("daypart", d.groupby("daypart")), ("cluster", d.groupby("cluster")), ("cityxcat", d.groupby(["city", "category"]))]:
+    t = g.apply(lambda x: pd.Series({"orders": len(x), "late": int((x.delivery_minutes > 10).sum()), "excess": round(int((x.delivery_minutes > 10).sum()) - len(x) * late_rate, 1)}))
+    print(name); print(t.sort_values("excess", ascending=False))
+def ci(a, b):
+    gap = a.delivery_minutes.mean() - b.delivery_minutes.mean()
+    se = math.sqrt(a.delivery_minutes.var(ddof=1) / len(a) + b.delivery_minutes.var(ddof=1) / len(b))
+    return round(gap, 2), round(gap - 1.96 * se, 2), round(gap + 1.96 * se, 2)
+print("Evening CI", ci(d[d.daypart == "Evening"], d[d.daypart != "Evening"]))
+print("Whitefield CI", ci(d[d.cluster == "Whitefield"], d[d.cluster != "Whitefield"]))
+print("Mumbai FV CI", ci(d[(d.city == "Mumbai") & (d.category == "Fruits & Vegetables")], d[(d.city == "Mumbai") & (d.category != "Fruits & Vegetables")]))
+print("Ice vs Grocery all", ci(d[d.category == "Ice Cream & Frozen"], d[d.category == "Grocery & Staples"]))
+print("Ice vs Grocery non-Evening", ci(d[(d.category == "Ice Cream & Frozen") & (d.daypart != "Evening")], d[(d.category == "Grocery & Staples") & (d.daypart != "Evening")]))
