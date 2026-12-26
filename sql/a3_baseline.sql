@@ -1,3 +1,4 @@
+-- A3 Baseline Compliance: overall, by city, by week
 SELECT COUNT(*) AS delivered,
   ROUND(100.0 * SUM(delivery_minutes <= 10) / COUNT(*), 2) AS compliance_pct
 FROM orders_clean WHERE status = 'delivered';
